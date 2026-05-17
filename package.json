@@ -1,0 +1,20 @@
+{
+  "name": "form-b2-kistbandi",
+  "version": "1.0.0",
+  "description": "फॉर्म बी-2 किस्तबन्दी मौजावार — किसी भी पटवारी हल्का के लिए सामान्य वेब ऐप",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "patwari",
+    "form-b2",
+    "kistbandi",
+    "chhattisgarh",
+    "revenue",
+    "bhu-rajaswa"
+  ],
+  "author": "Patwari Halka",
+  "license": "MIT"
+}

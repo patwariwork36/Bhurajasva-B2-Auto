@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>फॉर्म बी-2 किस्तबन्दी मौजावार — सामान्य (किसी भी हल्का के लिए)</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --line:#2b2b2b; --paper:#fbf9f4;
+    --head:#1f3a2e; --head2:#2d5a45; --lock:#eef0ee; --lock-ink:#5a5a5a;
+    --input:#fffef9; --accent:#8a5a2b; --sum:#f3ede0; --tab:#e8e3d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif;
+    background:var(--paper);color:var(--ink);padding:14px;font-size:13px;}
+  .wrap{max-width:1500px;margin:0 auto;}
+  .topbar{display:flex;align-items:flex-start;justify-content:space-between;
+    flex-wrap:wrap;gap:10px;margin-bottom:12px;border-bottom:3px double var(--line);padding-bottom:10px;}
+  .topbar h1{font-size:18px;font-weight:800;color:var(--head);}
+  .topbar .sub{font-size:12px;color:var(--accent);margin-top:3px;font-weight:600;}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;}
+  button{font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--head);color:#fff;
+    padding:8px 14px;border-radius:6px;transition:.15s;}
+  button.ghost{background:#fff;color:var(--head);}
+  button.mini{padding:4px 9px;font-size:11px;border-radius:5px;}
+  button.danger{background:#fff;color:#a23;border-color:#a23;}
+  button:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.15);}
+  button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  .setup{background:#fff;border:2px solid var(--head);border-radius:10px;
+    padding:14px 16px;margin-bottom:14px;}
+  .setup h2{font-size:15px;color:var(--head);margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;}
+  .setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px 14px;margin-bottom:14px;}
+  .fld label{display:block;font-size:11.5px;font-weight:700;color:#555;margin-bottom:3px;}
+  .fld input{width:100%;padding:7px 9px;border:1.5px solid #cbc4b2;border-radius:6px;
+    font-family:inherit;font-size:13px;background:var(--input);}
+  .fld input:focus{outline:none;border-color:var(--accent);background:#fff7e0;}
+  .vill-head{display:flex;align-items:center;justify-content:space-between;
+    margin:6px 0 8px;font-size:13px;font-weight:800;color:var(--head);}
+  table.vtab{border-collapse:collapse;width:100%;}
+  table.vtab th{background:var(--head);color:#fff;font-size:11.5px;padding:6px 8px;border:1px solid var(--line);}
+  table.vtab td{border:1px solid #cbc4b2;padding:4px 6px;text-align:center;}
+  table.vtab td input{width:100%;border:none;background:transparent;font-family:inherit;
+    font-size:12.5px;text-align:center;padding:4px;border-radius:4px;}
+  table.vtab td input:focus{outline:none;background:#fff7e0;box-shadow:inset 0 0 0 2px var(--accent);}
+  table.vtab td.idx{background:#f3ede0;font-weight:700;width:42px;}
+  table.vtab td.del{width:46px;}
+  .hint{font-size:11.5px;color:#6a5a3a;background:#f7f0df;border:1px dashed var(--accent);
+    padding:8px 12px;border-radius:6px;margin-top:10px;line-height:1.5;}
+
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;}
+  .tab{background:var(--tab);color:#444;border:1.5px solid #cbc4b2;border-bottom:none;
+    padding:8px 16px;border-radius:8px 8px 0 0;font-weight:700;font-size:12.5px;cursor:pointer;}
+  .tab:hover{background:#ddd6c4;}
+  .tab.active{background:var(--head);color:#fff;border-color:var(--head);}
+  .sheet{border:2px solid var(--line);background:#fff;overflow-x:auto;border-radius:0 8px 8px 8px;}
+  .sheet-inner{min-width:1400px;}
+  .sheet-inner.narrow{min-width:0;}
+  .form-title{text-align:center;font-weight:800;font-size:15px;padding:10px 6px 4px;color:var(--head);}
+  .form-meta{text-align:center;font-weight:700;font-size:12.5px;padding:2px 6px 10px;
+    color:#333;border-bottom:2px solid var(--line);}
+  table{border-collapse:collapse;width:100%;}
+  th,td{border:1px solid var(--line);padding:3px 5px;text-align:center;vertical-align:middle;}
+  thead th{background:var(--head);color:#fff;font-size:11px;font-weight:700;line-height:1.3;}
+  thead tr.colnum th{background:var(--head2);font-size:10.5px;font-weight:600;}
+  td .cell-input{width:100%;border:none;background:transparent;text-align:center;
+    font-family:inherit;font-size:12px;color:var(--ink);padding:4px 2px;outline:none;border-radius:3px;}
+  td.editable{background:var(--input);}
+  td.editable .cell-input:focus{background:#fff7e0;box-shadow:inset 0 0 0 2px var(--accent);}
+  td.locked{background:var(--lock);color:var(--lock-ink);font-weight:600;position:relative;}
+  td.locked::after{content:"🔒";position:absolute;top:1px;right:2px;font-size:8px;opacity:.35;}
+  td.label{background:#f3ede0;font-weight:700;color:#333;}
+  tr.sumrow td{background:var(--sum);font-weight:800;color:var(--head);}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;margin:12px 2px;color:#555;}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .sw{width:16px;height:14px;border:1px solid var(--line);border-radius:3px;display:inline-block;}
+  .sw.e{background:var(--input);} .sw.l{background:var(--lock);}
+  .note{font-size:11.5px;color:#6a5a3a;background:#f7f0df;border:1px dashed var(--accent);
+    padding:8px 12px;border-radius:6px;margin:10px 2px;line-height:1.5;}
+  .footer{font-size:11px;color:#999;text-align:center;margin-top:18px;padding-top:10px;border-top:1px solid #ddd;}
+  .collapsed{display:none;}
+
+  /* Excel Import Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;
+    align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+  .modal-overlay.hidden{display:none;}
+  .modal-box{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+    padding:24px 28px;max-width:780px;width:95%;max-height:88vh;overflow-y:auto;}
+  .modal-box h3{font-size:16px;color:var(--head);font-weight:800;margin-bottom:4px;}
+  .modal-box .mdesc{font-size:12px;color:#666;margin-bottom:16px;}
+  .modal-step{margin-bottom:18px;}
+  .modal-step label{display:block;font-size:12px;font-weight:700;color:#444;margin-bottom:6px;}
+  .drop-zone{border:2.5px dashed var(--accent);border-radius:10px;padding:28px 16px;
+    text-align:center;cursor:pointer;background:#fffdf7;transition:.2s;
+    font-size:13px;color:#8a5a2b;font-weight:600;}
+  .drop-zone:hover,.drop-zone.drag-over{background:#fff3d0;border-color:var(--head);}
+  .drop-zone input[type=file]{display:none;}
+  .sheet-sel{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .sheet-pill{padding:5px 12px;border-radius:20px;border:1.5px solid #cbc4b2;
+    background:#f5f0e8;cursor:pointer;font-size:12px;font-weight:600;color:#555;}
+  .sheet-pill.active{background:var(--head);color:#fff;border-color:var(--head);}
+  .col-map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:8px;}
+  @media(max-width:600px){.col-map-grid{grid-template-columns:1fr;}}
+  .col-map-grid .fld select{width:100%;padding:7px 9px;border:1.5px solid #cbc4b2;
+    border-radius:6px;font-family:inherit;font-size:12.5px;background:var(--input);}
+  .col-map-grid .fld select:focus{outline:none;border-color:var(--accent);background:#fff7e0;}
+  .preview-tbl-wrap{overflow-x:auto;margin-top:10px;border:1.5px solid #ddd;border-radius:8px;}
+  .preview-tbl{border-collapse:collapse;width:100%;font-size:11.5px;}
+  .preview-tbl th{background:var(--head);color:#fff;padding:5px 8px;text-align:left;white-space:nowrap;}
+  .preview-tbl td{border:1px solid #e0d8c8;padding:4px 8px;max-width:160px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .preview-tbl tr:nth-child(even) td{background:#f9f6f0;}
+  .import-result{margin-top:12px;padding:10px 14px;border-radius:8px;
+    background:#edfbe8;border:1.5px solid #5c9e57;color:#2d6629;font-size:12.5px;font-weight:700;}
+  .import-result.err{background:#fde8e8;border-color:#c55;color:#a22;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;
+    border-top:1px solid #e8e0d0;}
+  .step-badge{display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--head);color:#fff;
+    font-size:11px;font-weight:800;margin-right:6px;flex-shrink:0;}
+  .row-preview-info{font-size:11.5px;color:#666;margin-top:6px;}
+
+  .print-area{display:none;}
+  @page{size:A4 landscape;margin:9mm 8mm 12mm 8mm;}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;padding:0;margin:0;}
+    .wrap{display:none!important;}
+    .print-area{display:block!important;}
+    .p-page{page-break-after:always;break-after:page;position:relative;width:100%;}
+    .p-page:last-child{page-break-after:auto;break-after:auto;}
+    .p-corner{position:absolute;top:0;right:0;font-size:10px;font-weight:800;color:#000;
+      text-align:right;line-height:1.4;border:1.5px solid #000;padding:4px 7px;}
+    .p-title{text-align:center;font-weight:800;font-size:16px;color:#000;padding:3px 120px 3px;}
+    .p-meta{text-align:center;font-weight:700;font-size:12px;color:#000;
+      padding:2px 6px 7px;border-bottom:2px solid #000;margin-bottom:6px;}
+    .print-area table{border-collapse:collapse;width:100%;table-layout:fixed;border:2px solid #000;}
+    .print-area table.kul-tbl{width:auto;max-width:100%;table-layout:auto;margin:0 auto;}
+    .print-area table.kul-tbl td,.print-area table.kul-tbl th{
+      white-space:nowrap;padding:6px 14px;}
+    .print-area table.kul-tbl td.lbl{white-space:normal;}
+    .print-area th,.print-area td{border:1px solid #000;padding:4px 1px;text-align:center;
+      vertical-align:middle;font-size:10px;line-height:1.2;
+      overflow:hidden;color:#000;background:#fff!important;}
+    /* numeric/body cells: never wrap a number onto 2 lines */
+    .print-area tbody td{white-space:nowrap;}
+    /* header cells: allow wrapping (long Devanagari labels) */
+    .print-area thead th{white-space:normal;word-wrap:break-word;}
+    .print-area td.lbl{white-space:normal;word-wrap:break-word;}
+    .print-area thead th{background:#fff!important;font-weight:800;font-size:9px;
+      color:#000;border:1px solid #000;border-bottom:2px solid #000;}
+    .print-area thead tr.colnum th{background:#fff!important;font-size:8.5px;
+      font-weight:800;border-bottom:2.5px solid #000;}
+    .print-area tr.sumrow td{background:#fff!important;font-weight:800;font-size:9.5px;
+      white-space:nowrap;border-top:2px solid #000;border-bottom:2px solid #000;}
+    .print-area td.lbl{font-weight:800;}
+    .p-foot{text-align:center;font-size:10px;font-weight:700;color:#000;
+      margin-top:8px;padding-top:5px;border-top:2px solid #000;}
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>फॉर्म बी-2 — किस्तबन्दी मौजावार</h1>
+      <div class="sub" id="subLine"></div>
+    </div>
+    <div class="actions">
+      <button class="ghost" onclick="toggleSetup()" id="setupBtn">⚙️ सेटअप छुपाएँ</button>
+      <button class="ghost" onclick="clearAllData()">🧹 डेटा साफ करें</button>
+      <button class="ghost" onclick="resetAll()">↺ रीसेट</button>
+      <button style="background:#2d5a45;border-color:#1f3a2e;" onclick="openImportModal()">📂 Excel से Import करें</button>
+      <button class="ghost" onclick="printPDF('current')">📄 PDF (यह शीट)</button>
+      <button onclick="printPDF('all')">📚 PDF (सभी शीट्स)</button>
+      <button class="ghost" onclick="exportExcel()">📊 Excel Export</button>
+    </div>
+  </div>
+
+  <div class="setup" id="setupPanel">
+    <h2>⚙️ हल्का सेटअप — किसी भी हल्का के लिए भरें</h2>
+    <div class="setup-grid">
+      <div class="fld"><label>पटवारी हल्का नंबर</label><input id="cfg_halka" placeholder="जैसे 28"></div>
+      <div class="fld"><label>रा.नि.मं. (राजस्व निरीक्षक मंडल)</label><input id="cfg_rnm" placeholder="जैसे छेरकापुर"></div>
+      <div class="fld"><label>तहसील</label><input id="cfg_tehsil" placeholder="जैसे पलारी"></div>
+      <div class="fld"><label>जिला</label><input id="cfg_jila" placeholder="जैसे बलौदाबाजार-भाटापारा"></div>
+      <div class="fld"><label>वर्ष</label><input id="cfg_year" placeholder="जैसे 2024-25"></div>
+    </div>
+    <details class="adv-setup" style="margin-top:15px; margin-bottom:15px;" open>
+      <summary style="cursor:pointer; color:var(--head); font-weight:bold;">⚙️ दर (Rates) और लिमिट (Limits) की सेटिंग</summary>
+      
+      <div style="margin-top:10px; background:#f7f5f0; padding:12px; border-radius:8px;">
+        
+        <div style="font-weight:bold; color:#2d5a45; margin-bottom:8px; border-bottom:1px solid #ccc; padding-bottom:4px;">
+          ✅ लाभप्रद खाता हेतु (>= 2.023 हे.)
+        </div>
+        <div class="setup-grid">
+          <div class="fld"><label>भू-राजस्व दर</label><input id="cfg_bhuDar1" type="number" step="0.01"></div>
+          <div class="fld"><label>पंचायत उपकर दर</label><input id="cfg_panchayatDar1" type="number" step="0.01"></div>
+          <div class="fld"><label>पर्यावरण एवं अधोसंरचना उपकर दर</label><input id="cfg_paryavaranDar1" type="number" step="0.001"></div>
+        </div>
+        
+        <div style="font-weight:bold; color:#a23; margin-top:12px; margin-bottom:8px; border-bottom:1px solid #ccc; padding-bottom:4px;">
+          ❌ अलाभप्रद खाता हेतु (< 2.023 हे.)
+        </div>
+        <div class="setup-grid">
+          <div class="fld"><label>भू-राजस्व दर</label><input id="cfg_bhuDar2" type="number" step="0.01"></div>
+          <div class="fld"><label>पंचायत उपकर दर</label><input id="cfg_panchayatDar2" type="number" step="0.01"></div>
+          <div class="fld"><label>पर्यावरण एवं अधोसंरचना उपकर दर</label><input id="cfg_paryavaranDar2" type="number" step="0.001"></div>
+        </div>
+
+        <div style="font-weight:bold; color:#2d5a45; margin-top:12px; margin-bottom:8px; border-bottom:1px solid #ccc; padding-bottom:4px;">
+          🏫 शाला उपकर (Shala Upkar)
+        </div>
+        <div class="setup-grid">
+          <div class="fld"><label>शाला उपकर दर</label><input id="cfg_shalaDar" type="number" step="0.01"></div>
+          <div class="fld"><label>शाला लिमिट OBC/Gen (हे.)</label><input id="cfg_shalaLimitOBC" type="number" step="0.001"></div>
+          <div class="fld"><label>शाला लिमिट SC/ST (हे.)</label><input id="cfg_shalaLimitSCST" type="number" step="0.001"></div>
+        </div>
+        
+      </div>
+    </details>
+    <div class="vill-head">
+      <span>📍 हल्के के ग्राम — खाते की संख्या व क्षेत्रफल यहाँ भरें</span>
+      <div>
+        <button class="mini ghost" onclick="downloadSampleKhasra()" title="खसरा डेटा (सिंगल ग्राम) के लिए Excel का सही फॉर्मेट डाउनलोड करें" style="color:#2d5a45; border-color:#2d5a45;">📥 खसरा Sample Excel</button>
+        <button class="mini" onclick="addVillage()">+ ग्राम जोड़ें</button>
+      </div>
+    </div>
+    <table class="vtab">
+      <thead><tr>
+        <th>क्र.</th><th>ग्राम का नाम</th><th>ग्राम पटेल</th><th>एक्शन</th>
+        <th>लाभप्रद (>= 2.023)<br>खातों की संख्या</th><th>लाभप्रद (>= 2.023)<br>क्षेत्रफल हे.</th>
+        <th>अलाभप्रद (< 2.023)<br>खातों की संख्या</th><th>अलाभप्रद (< 2.023)<br>क्षेत्रफल हे.</th>
+        <th>शाला: खाते</th><th>शाला: क्षेत्रफल</th>
+        <th>परिवर्तित: खाते</th><th>परिवर्तित: क्षेत्रफल</th><th></th>
+      </tr></thead>
+      <tbody id="villBody"></tbody>
+    </table>
+    <div class="hint">
+      💡 <b>कैसे काम करता है:</b> ऊपर ग्राम जोड़ें/हटाएँ — सभी 6 शीट्स की पंक्तियाँ अपने आप बढ़ती/घटती हैं।
+      भू-राजस्व शीट में हर ग्राम की <b>2 पंक्तियाँ</b> दिखती हैं (पंक्ति-1 व पंक्ति-2) — दोनों के खाते व क्षेत्रफल भरें।
+      पंचायत/पर्यावरण/कुल उपकर ग्राम की <b>पंक्ति-1</b> से लिंक्ड हैं (मूल Excel जैसा)। शाला व परिवर्तित के खाते/क्षेत्रफल अलग होते हैं (खाली = 0)।
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="sheet"><div class="sheet-inner" id="sheet"></div></div>
+
+  <div class="legend">
+    <span><i class="sw e"></i> एडिट कर सकते हैं (इनपुट)</span>
+    <span><i class="sw l"></i> 🔒 लॉक्ड — ऑटोफिल / लिंक्ड</span>
+  </div>
+  <div class="note" id="flowNote"></div>
+  <div class="footer">हर ग्राम की एक पंक्ति · डेटा भू-राजस्व से बाकी शीट्स में जाता है · ऑटोफिल लॉक · डेटा ब्राउज़र में सेव</div>
+</div>
+
+<input type="file" id="singleXlInput" style="display:none" accept=".xlsx,.xls,.ods,.csv" onchange="handleSingleFileSelect(this)">
+
+<div class="print-area" id="printArea"></div>
+
+<!-- Excel Import Modal -->
+<div class="modal-overlay hidden" id="importModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <h3>📂 Excel से डेटा Import करें</h3>
+    <p class="mdesc">अपनी Excel file (.xlsx / .xls) से ग्राम का नाम, खाते की संख्या और क्षेत्रफल का डेटा सीधे import करें।
+      <a href="#" onclick="downloadSampleVillageList(); return false;" style="color:#2d5a45; font-weight:bold; margin-left:10px;">📥 Sample Format Download</a>
+    </p>
+
+    <!-- Step 1: File Upload -->
+    <div class="modal-step">
+      <label><span class="step-badge">1</span> Excel file चुनें</label>
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('xlFileInput').click()" 
+           ondragover="dzOver(event)" ondragleave="dzLeave()" ondrop="dzDrop(event)">
+        <input type="file" id="xlFileInput" accept=".xlsx,.xls,.ods,.csv" onchange="handleFileSelect(this)">
+        📊 यहाँ click करें या Excel file drag & drop करें<br>
+        <small style="color:#aaa;font-weight:400;">.xlsx, .xls, .ods, .csv — सभी formats supported</small>
+      </div>
+      <div id="sheetSelectArea" style="display:none;">
+        <p style="font-size:12px;color:#555;margin-top:10px;font-weight:600;">📑 Sheet चुनें:</p>
+        <div class="sheet-sel" id="sheetPills"></div>
+      </div>
+    </div>
+
+    <!-- Step 2: Column Mapping -->
+    <div class="modal-step" id="colMapStep" style="display:none;">
+      <label><span class="step-badge">2</span> Column Mapping — बताएँ कि आपकी Excel में कौन सा column किस data के लिए है</label>
+      <div class="col-map-grid" id="colMapGrid">
+        <!-- filled dynamically -->
+      </div>
+      <div class="row-preview-info" id="rowHint"></div>
+    </div>
+
+    <!-- Step 3: Preview -->
+    <div class="modal-step" id="previewStep" style="display:none;">
+      <label><span class="step-badge">3</span> Preview — पहली कुछ rows देखें</label>
+      <div class="preview-tbl-wrap">
+        <table class="preview-tbl" id="previewTbl"></table>
+      </div>
+    </div>
+
+    <div id="importResult" style="display:none;"></div>
+
+    <div class="modal-actions">
+      <button class="ghost" onclick="closeImportModal()">✕ बंद करें</button>
+      <button id="importBtn" onclick="doImport()" disabled>✅ Import करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RATE = 2.471;
+
+const DEFAULT = {
+  halka:"28", rnm:"छेरकापुर", tehsil:"पलारी",
+  jila:"बलौदाबाजार-भाटापारा", year:"2024-25",
+  bhuDar1: 1, panchayatDar1: 0.5, paryavaranDar1: 0.225, 
+  bhuDar2: 0, panchayatDar2: 0, paryavaranDar2: 0, 
+  shalaDar: 3.75, shalaLimitOBC: 6.071, shalaLimitSCST: 10.118,
+  villages:[
+    {gram:"छेरकापुर", patel:"रिक्त", E:892, F:424.189, E2:3342, F2:691.216, shE:87, shF:59.309, pvE:3,  pvF:0.24},
+    {gram:"छड़िया",   patel:"रिक्त", E:239, F:111.115, E2:1074, F2:200.629, shE:17, shF:24.813, pvE:"", pvF:""},
+  ]
+};
+
+let C = load();
+function load(){ try{ const r=sessionStorage.getItem("b2cfg"); if(r) return JSON.parse(r); }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT)); }
+function save(){ try{ sessionStorage.setItem("b2cfg", JSON.stringify(C)); }catch(e){} }
+function resetAll(){ if(!confirm("सब कुछ डिफ़ॉल्ट (हल्का 28) पर रीसेट करें?")) return;
+  C=JSON.parse(JSON.stringify(DEFAULT)); save(); fullRender(); }
+function clearAllData() {
+  if(!confirm("क्या आप सभी ग्रामों का संख्यात्मक डेटा (खाते और क्षेत्रफल) साफ करना चाहते हैं?\n(ग्राम और पटेल के नाम नहीं हटेंगे)")) return;
+  C.villages.forEach(v => {
+    v.E = ""; v.F = ""; v.E2 = ""; v.F2 = "";
+    v.shE = ""; v.shF = ""; v.pvE = ""; v.pvF = "";
+  });
+  save(); fullRender();
+}
+function num(v){ const n=parseFloat(v); return isNaN(n)?0:n; }
+
+const SHEETS=[
+  {key:"bhuRajaswa", name:"भू-राजस्व", titleSuffix:"(भू-राजस्व)", factor:1, type:"master"},
+  {key:"panchayat",  name:"पंचायत उपकर", titleSuffix:"(पंचायत उपकर)", factor:0.5, type:"cess"},
+  {key:"paryavaran", name:"पर्यावरण एवं अधोसंरचना उपकर", titleSuffix:"(पर्यावरण एवं अधो संरचना उपकर)", factor:0.225, type:"cess"},
+  {key:"shala",      name:"शाला उपकर", titleSuffix:"(शाला उपकर)", factor:3.75, type:"shala"},
+  {key:"parivartit", name:"परिवर्तित उपकर", titleSuffix:"(परिवर्तित उपकर)", factor:0, type:"parivartit"},
+  {key:"kul",        name:"कुल भू-राजस्व", titleSuffix:"(भू-राजस्व)", type:"kul"},
+];
+let activeSheet="bhuRajaswa";
+
+function fmt(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return (Math.round(n*100)/100).toFixed(2); }
+function fmtInt(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return String(Math.round(n)); }
+function fmtArea(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return (Math.round(n*1000)/1000).toFixed(3); }
+
+function renderSetup(){
+  document.getElementById("cfg_halka").value=C.halka;
+  document.getElementById("cfg_rnm").value=C.rnm;
+  document.getElementById("cfg_tehsil").value=C.tehsil;
+  document.getElementById("cfg_jila").value=C.jila;
+  document.getElementById("cfg_year").value=C.year;
+  const tb=document.getElementById("villBody");
+  tb.innerHTML=C.villages.map((v,i)=>`
+    <tr>
+      <td class="idx">${i+1}</td>
+      <td><input data-i="${i}" data-k="gram" value="${v.gram??""}" placeholder="ग्राम का नाम"></td>
+      <td><input data-i="${i}" data-k="patel" value="${v.patel??""}" placeholder="रिक्त"></td>
+      <td style="white-space:nowrap;">
+        <button class="mini" style="background:#2d5a45;" onclick="openSingleImport(${i})" title="Excel अपलोड करें">📂</button>
+        <button class="mini danger" style="background:#fff;color:#a23;border-color:#ccc;" onclick="clearVillage(${i})" title="इस ग्राम का डेटा साफ करें">🧹</button>
+      </td>
+      <td><input data-i="${i}" data-k="E" value="${v.E??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="F" value="${v.F??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="E2" value="${v.E2??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="F2" value="${v.F2??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="shE" value="${v.shE??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="shF" value="${v.shF??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="pvE" value="${v.pvE??""}" inputmode="decimal"></td>
+      <td><input data-i="${i}" data-k="pvF" value="${v.pvF??""}" inputmode="decimal"></td>
+      <td class="del"><button class="mini danger" onclick="delVillage(${i})" ${C.villages.length<=1?"disabled":""}>✕</button></td>
+    </tr>`).join("");
+  tb.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("input",e=>{
+      const i=+e.target.dataset.i,k=e.target.dataset.k;
+      C.villages[i][k]=e.target.value; save(); renderSheet();
+    });
+  });
+  ["halka","rnm","tehsil","jila","year"].forEach(k=>{
+    document.getElementById("cfg_"+k).oninput=e=>{ C[k]=e.target.value; save(); updateSub(); renderSheet(); };
+  });
+  
+  if(C.bhuDar !== undefined) {
+     C.bhuDar1 = C.bhuDar; C.panchayatDar1 = C.panchayatDar; C.paryavaranDar1 = C.paryavaranDar;
+     delete C.bhuDar; delete C.panchayatDar; delete C.paryavaranDar;
+  }
+  
+  ["bhuDar1","panchayatDar1","paryavaranDar1","bhuDar2","panchayatDar2","paryavaranDar2","shalaDar","shalaLimitOBC","shalaLimitSCST"].forEach(k=>{
+    if(C[k]===undefined) C[k] = DEFAULT[k];
+    const el = document.getElementById("cfg_"+k);
+    if(el) {
+      el.value = C[k];
+      el.oninput=e=>{ C[k]=num(e.target.value); save(); renderSheet(); };
+    }
+  });
+}
+function addVillage(){ C.villages.push({gram:"",patel:"रिक्त",E:"",F:"",E2:"",F2:"",shE:"",shF:"",pvE:"",pvF:""});
+  save(); renderSetup(); renderSheet(); }
+function delVillage(i){ if(C.villages.length<=1) return;
+  if(!confirm("ग्राम '"+(C.villages[i].gram||("#"+(i+1)))+"' हटाएँ?")) return;
+  C.villages.splice(i,1); save(); renderSetup(); renderSheet(); }
+function clearVillage(i){
+  if(!confirm("क्या आप ग्राम '"+(C.villages[i].gram||("#"+(i+1)))+"' का सारा डेटा साफ करना चाहते हैं?")) return;
+  const v = C.villages[i];
+  v.E = ""; v.F = ""; v.E2 = ""; v.F2 = "";
+  v.shE = ""; v.shF = ""; v.pvE = ""; v.pvF = "";
+  save(); renderSetup(); renderSheet(); }
+function toggleSetup(){ const p=document.getElementById("setupPanel"); p.classList.toggle("collapsed");
+  document.getElementById("setupBtn").textContent=p.classList.contains("collapsed")?"⚙️ सेटअप दिखाएँ":"⚙️ सेटअप छुपाएँ"; }
+function updateSub(){ document.getElementById("subLine").textContent=
+  `पटवारी हल्का न. ${C.halka||"—"} · रा.नि.मं ${C.rnm||"—"} · तहसील ${C.tehsil||"—"} · जिला ${C.jila||"—"} · वर्ष ${C.year||"—"}`; }
+function metaLine(){ return `पटवारी हल्का न. ${C.halka}    रा.नि.मं ${C.rnm}    तहसील ${C.tehsil}    जिला ${C.jila}    वर्ष ${C.year}`; }
+
+function calcBhu(v){ const E=num(v.E),F=num(v.F),G=F*RATE*C.bhuDar1,P=G,Q=P/2,S=Q,T=P-Q,Vv=T;
+  return {E,F,G,P,Q,R:0,S,T,U:0,V:Vv}; }
+function calcBhu2(v){ const E=num(v.E2),F=num(v.F2),G=F*RATE*C.bhuDar2,P=G,Q=P/2,S=Q,T=P-Q,Vv=T;
+  return {E,F,G,P,Q,R:0,S,T,U:0,V:Vv}; }
+function calcCess(v,fac1,fac2){ 
+  const e1 = fac1 > 0 ? num(v.E) : 0;
+  const e2 = fac2 > 0 ? num(v.E2) : 0;
+  const f1 = fac1 > 0 ? num(v.F) : 0;
+  const f2 = fac2 > 0 ? num(v.F2) : 0;
+  const E = e1+e2, F = f1+f2, G = (num(v.F)*RATE*fac1) + (num(v.F2)*RATE*fac2); 
+  return {E,F,G}; 
+}
+function calcShala(v,fac){ const E=num(v.shE),F=num(v.shF),G=F*RATE*fac; return {E,F,G}; }
+
+const COLS23=Array.from({length:23},(_,i)=>i+1);
+function headerB2(suffix){
+  return `
+  <div class="form-title">फॉर्म बी - 2 &nbsp; किस्तबन्दी मौजावार &nbsp; ${suffix}</div>
+  <div class="form-meta">${metaLine()}</div>
+  <table><thead>
+    <tr><th rowspan="2">ग्राम का<br>बन्दोबस्त<br>क्रमांक</th><th rowspan="2">ग्राम का<br>नाम</th>
+    <th rowspan="2">ग्राम पटेल<br>का नाम</th><th rowspan="2">कमीशन<br>की दर</th>
+    <th colspan="3">पिछले वर्ष की मांग</th><th colspan="3">वर्ष के दौरान छोड़े गए भू-मापन क्रमांक घटाइये</th>
+    <th colspan="3">वर्तमान वर्ष के दौरान दिए गए भू-मापन क्रमांक जोड़िए</th>
+    <th colspan="3">कुल चालू मांग</th><th colspan="3">पहली किस्त</th><th colspan="3">दूसरी किस्त</th>
+    <th rowspan="2">कैफियत</th></tr>
+    <tr><th>खाते के भू-मापन क्रमांकों की कुल संख्या</th><th>कुल क्षेत्रफल</th><th>कुल भू-राजस्व</th>
+    <th>प्रत्येक भू-मापन का क्रमांक</th><th>प्रत्येक का क्षेत्रफल</th><th>प्रत्येक का भू-राजस्व</th>
+    <th>प्रत्येक भू-मापन का क्रमांक</th><th>प्रत्येक का क्षेत्रफल</th><th>प्रत्येक का भू-राजस्व</th>
+    <th>खाते का भू-मापन का क्रमांक</th><th>कुल क्षेत्रफल</th><th>कुल भू-राजस्व</th>
+    <th>भू-राजस्व</th><th>अबवाब</th><th>योग</th><th>भू-राजस्व</th><th>अबवाब</th><th>योग</th></tr>
+    <tr class="colnum">${COLS23.map(n=>`<th>${n}</th>`).join("")}</tr>
+  </thead><tbody id="tbody"></tbody></table>`;
+}
+function tEd(val,attr){ return `<td class="editable"><input class="cell-input" value="${val===""||val==null?"":val}" ${attr}></td>`; }
+function tLk(v){ return `<td class="locked">${fmt(v)}</td>`; }
+function tLkI(v){ return `<td class="locked">${fmtInt(v)}</td>`; }
+function tLkA(v){ return `<td class="locked">${fmtArea(v)}</td>`; }
+function tBl(){ return `<td class="locked"></td>`; }
+function tLb(v){ return `<td class="label">${v==null?"":v}</td>`; }
+
+function renderBhuRajaswa(s){
+  let rows="";
+  C.villages.forEach((v,i)=>{
+    const c1=calcBhu(v), c2=calcBhu2(v);
+    // Row 1: serial/gram/patel/kaifiyat merged across 2 rows (rowspan=2)
+    rows+=`<tr>
+      <td class="locked" rowspan="2"></td>
+      <td class="label" rowspan="2">${v.gram||""}</td>
+      <td class="locked" rowspan="2">${v.patel||""}</td>
+      <td class="locked" rowspan="2"></td>
+      ${tEd(v.E,`data-i="${i}" data-k="E"`)}${tEd(v.F,`data-i="${i}" data-k="F"`)}${tLk(c1.G)}
+      ${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}
+      ${tLkI(c1.E)}${tLkA(c1.F)}${tLk(c1.P)}${tLk(c1.Q)}${tLk(0)}${tLk(c1.S)}${tLk(c1.T)}${tLk(0)}${tLk(c1.V)}
+      <td class="locked" rowspan="2"></td></tr>`;
+    // Row 2: only the numeric columns
+    rows+=`<tr>
+      ${tEd(v.E2,`data-i="${i}" data-k="E2"`)}${tEd(v.F2,`data-i="${i}" data-k="F2"`)}${tLk(c2.G)}
+      ${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}
+      ${tLkI(c2.E)}${tLkA(c2.F)}${tLk(c2.P)}${tLk(c2.Q)}${tLk(0)}${tLk(c2.S)}${tLk(c2.T)}${tLk(0)}${tLk(c2.V)}</tr>`;
+  });
+  const E=C.villages.reduce((a,v)=>a+num(v.E)+num(v.E2),0);
+  const F=C.villages.reduce((a,v)=>a+num(v.F)+num(v.F2),0);
+  const G=C.villages.reduce((a,v)=>a+(num(v.F)*RATE*C.bhuDar1)+(num(v.F2)*RATE*C.bhuDar2),0);
+  const P=G,Q=P/2,T=P-Q;
+  rows+=`<tr class="sumrow"><td class="label">योग</td><td>${C.villages.length}</td><td></td><td></td>
+    ${tLkI(E)}${tLkA(F)}${tLk(G)}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}
+    ${tLkI(E)}${tLkA(F)}${tLk(P)}${tLk(Q)}${tLk(0)}${tLk(Q)}${tLk(T)}${tLk(0)}${tLk(T)}<td></td></tr>`;
+  document.getElementById("sheet").innerHTML=headerB2(s.titleSuffix);
+  document.getElementById("tbody").innerHTML=rows;
+}
+function renderCess(s){
+  let rows="";
+  const fac1 = s.key==="panchayat" ? C.panchayatDar1 : C.paryavaranDar1;
+  const fac2 = s.key==="panchayat" ? C.panchayatDar2 : C.paryavaranDar2;
+  C.villages.forEach(v=>{ const c=calcCess(v,fac1,fac2);
+    rows+=`<tr><td class="locked"></td><td class="locked">${v.gram||""}</td><td class="locked"></td><td class="locked"></td>
+      ${tLkI(c.E)}${tLkA(c.F)}${tLk(c.G)}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}
+      ${tLkI(c.E)}${tLkA(c.F)}${tLk(c.G)}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}<td class="locked"></td></tr>`; });
+  
+  const E=C.villages.reduce((a,v)=>a+(fac1>0?num(v.E):0)+(fac2>0?num(v.E2):0),0);
+  const F=C.villages.reduce((a,v)=>a+(fac1>0?num(v.F):0)+(fac2>0?num(v.F2):0),0);
+  const G=C.villages.reduce((a,v)=>a+(num(v.F)*RATE*fac1)+(num(v.F2)*RATE*fac2),0);
+  rows+=`<tr class="sumrow"><td class="label">योग</td><td>${C.villages.length}</td><td></td><td></td>
+    ${tLkI(E)}${tLkA(F)}${tLk(G)}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}
+    ${tLkI(E)}${tLkA(F)}${tLk(G)}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}<td></td></tr>`;
+  document.getElementById("sheet").innerHTML=headerB2(s.titleSuffix);
+  document.getElementById("tbody").innerHTML=rows;
+}
+function renderShala(s){
+  let rows="";
+  C.villages.forEach((v,i)=>{ const c=calcShala(v,C.shalaDar);
+    rows+=`<tr><td class="locked"></td><td class="locked">${v.gram||""}</td><td class="locked"></td><td class="locked"></td>
+      ${tEd(v.shE,`data-i="${i}" data-k="shE"`)}${tEd(v.shF,`data-i="${i}" data-k="shF"`)}${tLk(c.G)}
+      ${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}
+      ${tLkI(c.E)}${tLkA(c.F)}${tLk(c.G)}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}<td class="locked"></td></tr>`; });
+  const E=C.villages.reduce((a,v)=>a+num(v.shE),0),F=C.villages.reduce((a,v)=>a+num(v.shF),0),G=F*RATE*C.shalaDar;
+  rows+=`<tr class="sumrow"><td class="label">योग</td><td>${C.villages.length}</td><td></td><td></td>
+    ${tLkI(E)}${tLkA(F)}${tLk(G)}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}
+    ${tLkI(E)}${tLkA(F)}${tLk(G)}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}<td></td></tr>`;
+  document.getElementById("sheet").innerHTML=headerB2(s.titleSuffix);
+  document.getElementById("tbody").innerHTML=rows;
+}
+function renderParivartit(s){
+  let rows="";
+  C.villages.forEach((v,i)=>{
+    rows+=`<tr><td class="locked"></td><td class="locked">${v.gram||""}</td><td class="locked">${v.patel||""}</td><td class="locked"></td>
+      ${tEd(v.pvE,`data-i="${i}" data-k="pvE"`)}${tEd(v.pvF,`data-i="${i}" data-k="pvF"`)}${tBl()}
+      ${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}
+      ${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}${tBl()}<td class="locked"></td></tr>`; });
+  rows+=`<tr class="sumrow"><td class="label">योग</td><td>${C.villages.length}</td><td></td><td></td>
+    ${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}
+    ${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}${tLk("")}<td></td></tr>`;
+  document.getElementById("sheet").innerHTML=headerB2(s.titleSuffix);
+  document.getElementById("tbody").innerHTML=rows;
+}
+function renderKul(){
+  const rd=C.villages.map((v,i)=>{
+    const C1=(num(v.F)*RATE*C.bhuDar1) + (num(v.F2)*RATE*C.bhuDar2);
+    const D=(num(v.F)*RATE*C.panchayatDar1) + (num(v.F2)*RATE*C.panchayatDar2);
+    const E=(num(v.F)*RATE*C.paryavaranDar1) + (num(v.F2)*RATE*C.paryavaranDar2);
+    const F=num(v.shF)*RATE*C.shalaDar, G=0;
+    return {idx:i+1,gram:v.gram||"",C:C1,D,E,F,G,H:C1+D+E+F+G};
+  });
+  let rows=rd.map(r=>`<tr><td class="locked">${r.idx}</td><td class="locked">${r.gram}</td>
+    ${tLk(r.C)}${tLk(r.D)}${tLk(r.E)}${tLk(r.F)}${tLk(r.G)}${tLk(r.H)}</tr>`).join("");
+  const S=k=>rd.reduce((a,r)=>a+r[k],0);
+  rows+=`<tr class="sumrow"><td class="label">योग</td><td>${C.villages.length}</td>
+    ${tLk(S("C"))}${tLk(S("D"))}${tLk(S("E"))}${tLk(S("F"))}${tLk(S("G"))}
+    <td class="locked">${Math.round(S("H"))}</td></tr>`;
+  document.getElementById("sheet").innerHTML=`
+    <div class="form-title">फॉर्म बी - 2 &nbsp; किस्तबन्दी मौजावार &nbsp; (भू-राजस्व)</div>
+    <div class="form-meta">${metaLine()}</div>
+    <table style="table-layout:fixed;max-width:1000px;margin:0 auto;">
+    <colgroup>
+      <col style="width:70px"><col style="width:200px"><col style="width:120px">
+      <col style="width:120px"><col style="width:170px"><col style="width:110px">
+      <col style="width:110px"><col style="width:130px">
+    </colgroup>
+    <thead><tr>
+      <th>क्रमांक</th><th>ग्राम का नाम</th><th>भू-राजस्व</th><th>पंचायत उपकर</th>
+      <th>पर्यावरण एवं अधोसंरचना उपकर</th><th>शाला उपकर</th><th>परिवर्तित उपकर</th><th>कुल भू-राजस्व</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=SHEETS.map(s=>
+    `<div class="tab ${s.key===activeSheet?'active':''}" data-k="${s.key}">${s.name}</div>`).join("");
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{activeSheet=t.dataset.k;renderSheet();});
+}
+function renderSheet(){
+  renderTabs();
+  const s=SHEETS.find(x=>x.key===activeSheet);
+  const si=document.getElementById("sheet");
+  if(si) si.className="sheet-inner"+(s.type==="kul"?" narrow":"");
+  if(s.type==="master") renderBhuRajaswa(s);
+  else if(s.type==="cess") renderCess(s);
+  else if(s.type==="shala") renderShala(s);
+  else if(s.type==="parivartit") renderParivartit(s);
+  else if(s.type==="kul") renderKul();
+  document.querySelectorAll(".cell-input").forEach(inp=>{
+    inp.addEventListener("input",e=>{
+      const i=+e.target.dataset.i,k=e.target.dataset.k;
+      C.villages[i][k]=e.target.value; save();
+    });
+    inp.addEventListener("blur",()=>{ renderSheet(); renderSetup(); });
+  });
+  const notes={
+    bhuRajaswa:"MASTER शीट — सिर्फ <b>कॉलम 5 (खातों की संख्या)</b> व <b>कॉलम 6 (क्षेत्रफल)</b> भरें। भू-राजस्व, किस्तें व योग ऑटोफिल/लॉक्ड। यही डेटा पंचायत व पर्यावरण में जाता है।",
+    panchayat:"पंचायत उपकर — भू-राजस्व से लिंक्ड (लॉक्ड)। क्षेत्रफल ×2.471×0.5 से ऑटो।",
+    paryavaran:"पर्यावरण उपकर — भू-राजस्व से लिंक्ड (लॉक्ड)। ×2.471×0.225 से ऑटो।",
+    shala:"शाला उपकर — ग्राम लिंक्ड, पर खाते व क्षेत्रफल अलग भरें (सेटअप में)। ×2.471×3.75 से ऑटो।",
+    parivartit:"परिवर्तित उपकर — ग्राम लिंक्ड, खाते व क्षेत्रफल यहाँ/सेटअप में भरें।",
+    kul:"कुल भू-राजस्व — पूरी तरह ऑटोफिल। सभी उपकरों का योग; grand total पूर्णांक में।"
+  };
+  document.getElementById("flowNote").innerHTML=notes[activeSheet]||"";
+}
+function fullRender(){ updateSub(); renderSetup(); renderSheet(); }
+
+function pf(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return (Math.round(n*100)/100).toFixed(2); }
+function pfInt(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return String(Math.round(n)); }
+function pfArea(v){ if(v==="-"||v===""||v==null) return ""; const n=Number(v);
+  if(isNaN(n)) return v; return (Math.round(n*1000)/1000).toFixed(3); }
+function pHead23(){
+  const cn=COLS23.map(n=>`<th>${n}</th>`).join("");
+  return `<thead><tr><th rowspan="2">ग्राम का बन्दोबस्त क्रमांक</th><th rowspan="2">ग्राम का नाम</th>
+    <th rowspan="2">ग्राम पटेल का नाम</th><th rowspan="2">कमीशन की दर</th>
+    <th colspan="3">पिछले वर्ष की मांग</th><th colspan="3">वर्ष के दौरान छोड़े गए भू-मापन क्रमांक घटाइये</th>
+    <th colspan="3">वर्तमान वर्ष के दौरान दिए गए भू-मापन क्रमांक जोड़िए</th>
+    <th colspan="3">कुल चालू मांग</th><th colspan="3">पहली किस्त</th><th colspan="3">दूसरी किस्त</th>
+    <th rowspan="2">कैफियत</th></tr>
+    <tr><th>खाते के भू-मापन क्रमांकों की कुल संख्या</th><th>कुल क्षेत्रफल</th><th>कुल भू-राजस्व</th>
+    <th>प्रत्येक भू-मापन का क्रमांक</th><th>प्रत्येक का क्षेत्रफल</th><th>प्रत्येक का भू-राजस्व</th>
+    <th>प्रत्येक भू-मापन का क्रमांक</th><th>प्रत्येक का क्षेत्रफल</th><th>प्रत्येक का भू-राजस्व</th>
+    <th>खाते का भू-मापन का क्रमांक</th><th>कुल क्षेत्रफल</th><th>कुल भू-राजस्व</th>
+    <th>भू-राजस्व</th><th>अबवाब</th><th>योग</th><th>भू-राजस्व</th><th>अबवाब</th><th>योग</th></tr>
+    <tr class="colnum">${cn}</tr></thead>`;
+}
+function pCols23(){ const w=[3,8,5,4, 6,6,6, 2,2,2, 2,2,2, 6,6,6, 5,4,5, 5,4,5, 4];
+  return `<colgroup>${w.map(x=>`<col style="width:${x}%">`).join("")}</colgroup>`; }
+function pc(v){return `<td>${pf(v)}</td>`;}
+function pcI(v){return `<td>${pfInt(v)}</td>`;}
+function pcA(v){return `<td>${pfArea(v)}</td>`;}
+function pBl(){return `<td></td>`;}
+
+function pSheet(skey){
+  const s=SHEETS.find(x=>x.key===skey);
+  if(s.type==="kul"){
+    const rd=C.villages.map((v,i)=>{
+      const C1=(num(v.F)*RATE*C.bhuDar1) + (num(v.F2)*RATE*C.bhuDar2);
+      const D=(num(v.F)*RATE*C.panchayatDar1) + (num(v.F2)*RATE*C.panchayatDar2);
+      const E=(num(v.F)*RATE*C.paryavaranDar1) + (num(v.F2)*RATE*C.paryavaranDar2);
+      const F=num(v.shF)*RATE*C.shalaDar, G=0;
+      return {i:i+1,g:v.gram||"",C:C1,D,E,F,G,H:C1+D+E+F+G};});
+    let r=rd.map(x=>`<tr><td>${x.i}</td><td class="lbl">${x.g}</td>${pc(x.C)}${pc(x.D)}${pc(x.E)}${pc(x.F)}${pc(x.G)}${pc(x.H)}</tr>`).join("");
+    const S=k=>rd.reduce((a,x)=>a+x[k],0);
+    r+=`<tr class="sumrow"><td class="lbl">योग</td><td>${C.villages.length}</td>${pc(S("C"))}${pc(S("D"))}${pc(S("E"))}${pc(S("F"))}${pc(S("G"))}<td>${Math.round(S("H"))}</td></tr>`;
+    return `<table class="kul-tbl">
+      <thead><tr><th>क्रमांक</th><th>ग्राम का नाम</th><th>भू-राजस्व</th><th>पंचायत उपकर</th><th>पर्यावरण एवं अधोसंरचना उपकर</th><th>शाला उपकर</th><th>परिवर्तित उपकर</th><th>कुल भू-राजस्व</th></tr></thead>
+      <tbody>${r}</tbody></table>`;
+  }
+  let body="";
+  C.villages.forEach((v,i)=>{
+    if(s.type==="master"){ const c1=calcBhu(v), c2=calcBhu2(v);
+      body+=`<tr><td rowspan="2"></td><td class="lbl" rowspan="2">${v.gram||""}</td><td rowspan="2">${v.patel||""}</td><td rowspan="2"></td>
+        ${pcI(c1.E)}${pcA(c1.F)}${pc(c1.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+        ${pcI(c1.E)}${pcA(c1.F)}${pc(c1.P)}${pc(c1.Q)}${pc(0)}${pc(c1.S)}${pc(c1.T)}${pc(0)}${pc(c1.V)}<td rowspan="2"></td></tr>
+        <tr>${pcI(c2.E)}${pcA(c2.F)}${pc(c2.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+        ${pcI(c2.E)}${pcA(c2.F)}${pc(c2.P)}${pc(c2.Q)}${pc(0)}${pc(c2.S)}${pc(c2.T)}${pc(0)}${pc(c2.V)}</tr>`;
+    } else if(s.type==="cess"){ const c=calcCess(v,s.factor);
+      body+=`<tr><td></td><td class="lbl">${v.gram||""}</td><td></td><td></td>
+        ${pcI(c.E)}${pcA(c.F)}${pc(c.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+        ${pcI(c.E)}${pcA(c.F)}${pc(c.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+    } else if(s.type==="shala"){ const c=calcShala(v,C.shalaDar);
+      body+=`<tr><td></td><td class="lbl">${v.gram||""}</td><td></td><td></td>
+        ${pcI(c.E)}${pcA(c.F)}${pc(c.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+        ${pcI(c.E)}${pcA(c.F)}${pc(c.G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+    } else if(s.type==="parivartit"){
+      body+=`<tr><td></td><td class="lbl">${v.gram||""}</td><td>${v.patel||""}</td><td></td>
+        ${pcI(v.pvE)}${pcA(v.pvF)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+        ${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+    }
+  });
+  const n=C.villages.length;
+  if(s.type==="master"){
+    const E=C.villages.reduce((a,v)=>a+num(v.E)+num(v.E2),0);
+    const F=C.villages.reduce((a,v)=>a+num(v.F)+num(v.F2),0);
+    const G=C.villages.reduce((a,v)=>a+(num(v.F)*RATE*C.bhuDar1)+(num(v.F2)*RATE*C.bhuDar2),0);
+    const P=G,Q=P/2,T=P-Q;
+    body+=`<tr class="sumrow"><td class="lbl">योग</td><td>${n}</td><td></td><td></td>
+      ${pcI(E)}${pcA(F)}${pc(G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+      ${pcI(E)}${pcA(F)}${pc(P)}${pc(Q)}${pc(0)}${pc(Q)}${pc(T)}${pc(0)}${pc(T)}<td></td></tr>`;
+  } else if(s.type==="cess"){
+    const E=C.villages.reduce((a,v)=>a+num(v.E),0),F=C.villages.reduce((a,v)=>a+num(v.F),0),G=F*RATE*s.factor;
+    body+=`<tr class="sumrow"><td class="lbl">योग</td><td>${n}</td><td></td><td></td>
+      ${pcI(E)}${pcA(F)}${pc(G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+      ${pcI(E)}${pcA(F)}${pc(G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+  } else if(s.type==="shala"){
+    const E=C.villages.reduce((a,v)=>a+num(v.shE),0),F=C.villages.reduce((a,v)=>a+num(v.shF),0),G=F*RATE*C.shalaDar;
+    body+=`<tr class="sumrow"><td class="lbl">योग</td><td>${n}</td><td></td><td></td>
+      ${pcI(E)}${pcA(F)}${pc(G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+      ${pcI(E)}${pcA(F)}${pc(G)}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+  } else {
+    body+=`<tr class="sumrow"><td class="lbl">योग</td><td>${n}</td><td></td><td></td>
+      ${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}
+      ${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}${pBl()}<td></td></tr>`;
+  }
+  return `<table>${pCols23()}${pHead23()}<tbody>${body}</tbody></table>`;
+}
+
+function printPDF(mode){
+  const list=mode==="all"?SHEETS:SHEETS.filter(x=>x.key===activeSheet);
+  const total=list.length;
+  const corner=`पटवारी हल्का न. ${C.halka}<br>रा.नि.मं ${C.rnm}<br>तहसील ${C.tehsil} · वर्ष ${C.year}`;
+  let html="";
+  list.forEach((s,idx)=>{
+    html+=`<div class="p-page"><div class="p-corner">${corner}</div>
+      <div class="p-title">फॉर्म बी - 2 &nbsp; किस्तबन्दी मौजावार &nbsp; ${s.titleSuffix}</div>
+      <div class="p-meta">${metaLine()}</div>${pSheet(s.key)}
+      <div class="p-foot">हल्का न. ${C.halka} — ${s.name} &nbsp;|&nbsp; पृष्ठ ${idx+1} / ${total}</div></div>`;
+  });
+  document.getElementById("printArea").innerHTML=html;
+  const t=document.title;
+  document.title=`फॉर्म बी-2 हल्का ${C.halka}`+(mode==="all"?" (सभी शीट्स)":" — "+SHEETS.find(x=>x.key===activeSheet).name);
+  setTimeout(()=>{ window.print(); document.title=t; },120);
+}
+
+const XLW={argb:'FFFFFFFF'}, XLK={argb:'FF000000'};
+function xn(v){ if(v==="-"||v===""||v==null) return null; const n=Number(v);
+  if(isNaN(n)) return v; return Math.round(n*100)/100; }
+function xnI(v){ if(v==="-"||v===""||v==null) return null; const n=Number(v);
+  if(isNaN(n)) return v; return Math.round(n); }
+function xnA(v){ if(v==="-"||v===""||v==null) return null; const n=Number(v);
+  if(isNaN(n)) return v; return Math.round(n*1000)/1000; }
+
+async function exportExcel(){
+  if(typeof ExcelJS==="undefined"){ alert("Excel लाइब्रेरी लोड नहीं हुई — कुछ सेकंड बाद फिर करें।"); return; }
+  const wb=new ExcelJS.Workbook(); wb.creator="पटवारी हल्का "+C.halka;
+  const META=metaLine();
+  const thinB={style:'thin',color:XLK}, medB={style:'medium',color:XLK};
+  const bd={top:thinB,left:thinB,bottom:thinB,right:thinB};
+  const INT_COLS=new Set([5,14]);      // खाते के भू-मापन क्रमांकों की संख्या
+  const AREA_COLS=new Set([6,15]);     // कुल क्षेत्रफल
+  function sc(c,{font,heavy,align,col,wrap}={}){
+    c.border=heavy?{top:medB,left:thinB,bottom:medB,right:thinB}:bd;
+    c.fill={type:'pattern',pattern:'solid',fgColor:XLW};
+    c.font=Object.assign({name:'Nirmala UI',size:9,color:XLK},font||{},{color:XLK});
+    const isNum=(typeof c.value==='number');
+    // numbers: never wrap (single line like PDF); text/headers: wrap
+    const doWrap = (wrap===undefined) ? !isNum : wrap;
+    c.alignment={horizontal:align||'center',vertical:'middle',wrapText:doWrap,shrinkToFit:isNum};
+    if(isNum){
+      if(col&&AREA_COLS.has(col)) c.numFmt='0.000';
+      else if(col&&INT_COLS.has(col)) c.numFmt='0';
+      else if(!Number.isInteger(c.value)) c.numFmt='0.00';
+    }
+  }
+  for(const s of SHEETS){
+    const wsName=s.name.replace(/[\\\/\?\*\[\]:]/g,'').slice(0,28);
+    const ws=wb.addWorksheet(wsName,{
+      pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,
+        margins:{left:0.2,right:0.2,top:0.3,bottom:0.4,header:0.1,footer:0.2}},
+      headerFooter:{oddFooter:`&Cहल्का न. ${C.halka} — ${s.name}   |   पृष्ठ &P / &N`}
+    });
+    // set column widths reliably (before any cell/merge) — like PDF proportions
+    const COLW = (s.type==="kul")
+      ? [7,20,13,13,17,12,12,14]
+      : [5,16,9,7, 10,11,11, 6,6,6, 6,6,6, 10,11,11, 10,8,10, 10,8,10, 9];
+    // column widths are applied at the END of each sheet (after all cells/merges)
+    // — see COLW.forEach(...) below. PDF-like proportions.
+    if(s.type==="kul"){
+      ws.mergeCells(1,1,1,8); ws.mergeCells(2,1,2,8);
+      let c=ws.getCell(1,1); c.value="फॉर्म बी - 2   किस्तबन्दी मौजावार  (भू-राजस्व)"; sc(c,{font:{bold:true,size:14}});
+      c=ws.getCell(2,1); c.value=META; sc(c,{font:{bold:true,size:10}});
+      ["क्रमांक","ग्राम का नाम","भू-राजस्व","पंचायत उपकर","पर्यावरण एवं अधोसंरचना उपकर","शाला उपकर","परिवर्तित उपकर","कुल भू-राजस्व"]
+        .forEach((h,i)=>{const x=ws.getCell(3,i+1);x.value=h;sc(x,{heavy:true,font:{bold:true,size:9}});});
+      const rd=C.villages.map((v,i)=>{
+        const C1=(num(v.F)*RATE*C.bhuDar1) + (num(v.F2)*RATE*C.bhuDar2);
+        const D=(num(v.F)*RATE*C.panchayatDar1) + (num(v.F2)*RATE*C.panchayatDar2);
+        const E=(num(v.F)*RATE*C.paryavaranDar1) + (num(v.F2)*RATE*C.paryavaranDar2);
+        const F=num(v.shF)*RATE*C.shalaDar, G=0;
+        return{i:i+1,g:v.gram||"",C:C1,D,E,F,G,H:C1+D+E+F+G};
+      });
+      let rr=4;
+      rd.forEach(r=>{[r.i,r.g,xn(r.C),xn(r.D),xn(r.E),xn(r.F),xn(r.G),xn(r.H)]
+        .forEach((val,i)=>{const x=ws.getCell(rr,i+1);x.value=val;sc(x,{font:i===1?{bold:true}:{}});});rr++;});
+      const S=k=>rd.reduce((a,r)=>a+r[k],0);
+      ["योग",C.villages.length,xn(S("C")),xn(S("D")),xn(S("E")),xn(S("F")),xn(S("G")),Math.round(S("H"))]
+        .forEach((val,i)=>{const x=ws.getCell(rr,i+1);x.value=val;sc(x,{heavy:true,font:{bold:true,size:10}});});
+      COLW.forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+      ws.getRow(1).height=22;ws.getRow(2).height=16;ws.getRow(3).height=32;
+      continue;
+    }
+    ws.mergeCells(1,1,1,22);
+    let c=ws.getCell(1,1); c.value=`फॉर्म बी - 2   किस्तबन्दी मौजावार   ${s.titleSuffix}`; sc(c,{font:{bold:true,size:14}});
+    c=ws.getCell(1,23); c.value=`पटवारी हल्का न. ${C.halka}\nरा.नि.मं ${C.rnm}\nतहसील ${C.tehsil} · ${C.year}`; sc(c,{heavy:true,font:{bold:true,size:8}});
+    ws.mergeCells(2,1,2,23);
+    c=ws.getCell(2,1); c.value=META; sc(c,{font:{bold:true,size:10}});
+    const groups=[{a:1,b:1,t:"ग्राम का बन्दोबस्त क्रमांक"},{a:2,b:2,t:"ग्राम का नाम"},
+      {a:3,b:3,t:"ग्राम पटेल का नाम"},{a:4,b:4,t:"कमीशन की दर"},{a:5,b:7,t:"पिछले वर्ष की मांग"},
+      {a:8,b:10,t:"वर्ष के दौरान छोड़े गए भू-मापन क्रमांक घटाइये"},
+      {a:11,b:13,t:"वर्तमान वर्ष के दौरान दिए गए भू-मापन क्रमांक जोड़िए"},
+      {a:14,b:16,t:"कुल चालू मांग"},{a:17,b:19,t:"पहली किस्त"},{a:20,b:22,t:"दूसरी किस्त"},{a:23,b:23,t:"कैफियत"}];
+    groups.forEach(g=>{
+      if(g.a!==g.b) ws.mergeCells(3,g.a,3,g.b);
+      const x=ws.getCell(3,g.a); x.value=g.t; sc(x,{heavy:true,font:{bold:true,size:8}});
+      // single-column headers: keep row-4 cell as a real (bordered) cell instead of
+      // vertical-merging — this stops ExcelJS from dropping the column width
+      if([1,2,3,4,23].includes(g.a)&&g.a===g.b){
+        ws.mergeCells(3,g.a,4,g.a);
+      }
+    });
+    const sub=["","","","","खाते के भू-मापन क्रमांकों की कुल संख्या","कुल क्षेत्रफल","कुल भू-राजस्व",
+      "प्रत्येक भू-मापन का क्रमांक","प्रत्येक का क्षेत्रफल","प्रत्येक का भू-राजस्व",
+      "प्रत्येक भू-मापन का क्रमांक","प्रत्येक का क्षेत्रफल","प्रत्येक का भू-राजस्व",
+      "खाते का भू-मापन का क्रमांक","कुल क्षेत्रफल","कुल भू-राजस्व",
+      "भू-राजस्व","अबवाब","योग","भू-राजस्व","अबवाब","योग",""];
+    sub.forEach((v,i)=>{ if([0,1,2,3,22].includes(i))return;
+      const x=ws.getCell(4,i+1); x.value=v; sc(x,{heavy:true,font:{bold:true,size:7.5}}); });
+    for(let i=1;i<=23;i++){const x=ws.getCell(5,i);x.value=i;sc(x,{heavy:true,font:{bold:true,size:8}});}
+    let rr=6;
+    C.villages.forEach(v=>{
+      if(s.type==="master"){
+        const c1=calcBhu(v), c2=calcBhu2(v);
+        const r1=["",v.gram||"",v.patel||"","",xnI(c1.E),xnA(c1.F),xn(c1.G),"","","","","","",xnI(c1.E),xnA(c1.F),xn(c1.P),xn(c1.Q),0,xn(c1.S),xn(c1.T),0,xn(c1.V),""];
+        const r2=["","","","",xnI(c2.E),xnA(c2.F),xn(c2.G),"","","","","","",xnI(c2.E),xnA(c2.F),xn(c2.P),xn(c2.Q),0,xn(c2.S),xn(c2.T),0,xn(c2.V),""];
+        r1.forEach((val,ci)=>{const x=ws.getCell(rr,ci+1);x.value=(val===""||val==null)?null:val;sc(x,{font:ci===1?{bold:true}:{},col:ci+1});});
+        r2.forEach((val,ci)=>{const x=ws.getCell(rr+1,ci+1);x.value=(val===""||val==null)?null:val;sc(x,{col:ci+1});});
+        // merge serial(1), gram(2), patel(3), dar(4), kaifiyat(23) across the 2 rows
+        [1,2,3,4,23].forEach(col=>ws.mergeCells(rr,col,rr+1,col));
+        rr+=2;
+      } else {
+        let row;
+        if(s.type==="cess"){
+          const fac1=s.key==="panchayat"?C.panchayatDar1:C.paryavaranDar1; 
+          const fac2=s.key==="panchayat"?C.panchayatDar2:C.paryavaranDar2;
+          const cc=calcCess(v,fac1,fac2);
+          row=["",v.gram||"","","",xnI(cc.E),xnA(cc.F),xn(cc.G),"","","","","","",xnI(cc.E),xnA(cc.F),xn(cc.G),"","","","","","",""];}
+        else if(s.type==="shala"){const cc=calcShala(v,C.shalaDar);
+          row=["",v.gram||"","","",xnI(cc.E),xnA(cc.F),xn(cc.G),"","","","","","",xnI(cc.E),xnA(cc.F),xn(cc.G),"","","","","","",""];}
+        else { row=["",v.gram||"",v.patel||"","",xnI(v.pvE),xnA(v.pvF),"","","","","","","","","","","","","","","","",""]; }
+        row.forEach((val,ci)=>{const x=ws.getCell(rr,ci+1);x.value=(val===""||val==null)?null:val;sc(x,{font:ci===1?{bold:true}:{},col:ci+1});});
+        rr++;
+      }
+    });
+    const n=C.villages.length; let sumRow;
+    if(s.type==="master"){const E=C.villages.reduce((a,v)=>a+num(v.E)+num(v.E2),0),F=C.villages.reduce((a,v)=>a+num(v.F)+num(v.F2),0),G=F*RATE,P=G,Q=P/2,T=P-Q;
+      sumRow=["योग",n,"","",xnI(E),xnA(F),xn(G),"","","","","","",xnI(E),xnA(F),xn(P),xn(Q),0,xn(Q),xn(T),0,xn(T),""];}
+    else if(s.type==="cess"){const E=C.villages.reduce((a,v)=>a+num(v.E),0),F=C.villages.reduce((a,v)=>a+num(v.F),0),G=F*RATE*s.factor;
+      sumRow=["योग",n,"","",xnI(E),xnA(F),xn(G),"","","","","","",xnI(E),xnA(F),xn(G),"","","","","","",""];}
+    else if(s.type==="shala"){const E=C.villages.reduce((a,v)=>a+num(v.shE),0),F=C.villages.reduce((a,v)=>a+num(v.shF),0),G=F*RATE*s.factor;
+      sumRow=["योग",n,"","",xnI(E),xnA(F),xn(G),"","","","","","",xnI(E),xnA(F),xn(G),"","","","","","",""];}
+    else { sumRow=["योग",n,"","","","","","","","","","","","","","","","","","","","",""]; }
+    sumRow.forEach((val,ci)=>{const x=ws.getCell(rr,ci+1);x.value=(val===""||val==null)?null:val;sc(x,{heavy:true,font:{bold:true,size:10},col:ci+1});});
+    // re-apply widths AFTER content (ExcelJS drops width on merge-only columns otherwise)
+    COLW.forEach((w,i)=>{ const col=ws.getColumn(i+1); col.width=w; col.outlineLevel=0; });
+    ws.getRow(1).height=32;ws.getRow(2).height=18;ws.getRow(3).height=40;ws.getRow(4).height=58;ws.getRow(5).height=16;
+    ws.views=[{state:'frozen',ySplit:5}];
+  }
+  const buf=await wb.xlsx.writeBuffer();
+  const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`फॉर्म_बी-2_हल्का_${C.halka}_${C.year}.xlsx`;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},500);
+}
+
+// ─── EXCEL IMPORT ────────────────────────────────────────────────────────────
+let xlWorkbook = null;  // parsed workbook
+let xlHeaders = [];     // headers of selected sheet
+let xlRows = [];        // data rows of selected sheet
+let xlSelectedSheet = null;
+
+// Column mapping keys
+const MAP_FIELDS = [
+  { key:'gram',  label:'ग्राम का नाम',              hint:'जिस column में ग्राम/गाँव का नाम हो' },
+  { key:'patel', label:'ग्राम पटेल',                hint:'ग्राम पटेल का नाम (optional)' },
+  { key:'E',     label:'पंक्ति-1: खातों की संख्या', hint:'भू-राजस्व पंक्ति-1 — खाते की कुल संख्या' },
+  { key:'F',     label:'पंक्ति-1: क्षेत्रफल (हे.)', hint:'भू-राजस्व पंक्ति-1 — कुल क्षेत्रफल' },
+  { key:'E2',    label:'पंक्ति-2: खातों की संख्या', hint:'भू-राजस्व पंक्ति-2 — खाते की कुल संख्या (optional)' },
+  { key:'F2',    label:'पंक्ति-2: क्षेत्रफल (हे.)', hint:'भू-राजस्व पंक्ति-2 — कुल क्षेत्रफल (optional)' },
+  { key:'shE',   label:'शाला: खातों की संख्या',     hint:'शाला उपकर — खाते की संख्या (optional)' },
+  { key:'shF',   label:'शाला: क्षेत्रफल',           hint:'शाला उपकर — क्षेत्रफल (optional)' },
+];
+
+// Smart header matching — tries to auto-detect column by common Hindi/English keywords
+function autoMatch(header) {
+  const h = String(header).toLowerCase().trim();
+  const hasTwo = /\b2\b|two|do\b|दो/.test(h);
+  const isShala = /shala|शाला/.test(h);
+  const isPatel = /patel|पटेल/.test(h);
+  // ग्राम (must not be patel)
+  if (!isPatel && /gram|ग्राम|गाँव|gaon|village|mauza|मौजा/.test(h)) return 'gram';
+  // पटेल
+  if (isPatel) return 'patel';
+  // शाला count
+  if (isShala && /khata|खात|संख्या|count|number/.test(h)) return 'shE';
+  // शाला area
+  if (isShala && /(kshetrafal|क्षेत्र|area|hectare|हे)/.test(h)) return 'shF';
+  // row-2 count
+  if (hasTwo && /khata|खात|संख्या|count|number/.test(h)) return 'E2';
+  // row-2 area
+  if (hasTwo && /(kshetrafal|क्षेत्र|area|hectare|हे)/.test(h)) return 'F2';
+  // row-1 count
+  if (/khata|खात|संख्या|count|number/.test(h)) return 'E';
+  // row-1 area
+  if (/(kshetrafal|क्षेत्र|area|hectare|हे)/.test(h)) return 'F';
+  return '';
+}
+
+function openImportModal() {
+  document.getElementById('importModal').classList.remove('hidden');
+  resetImportModal();
+}
+function closeImportModal() {
+  document.getElementById('importModal').classList.add('hidden');
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('importModal')) closeImportModal();
+}
+
+function resetImportModal() {
+  xlWorkbook = null; xlHeaders = []; xlRows = []; xlSelectedSheet = null;
+  document.getElementById('dropZone').innerHTML = `
+    <input type="file" id="xlFileInput" accept=".xlsx,.xls,.ods,.csv" onchange="handleFileSelect(this)">
+    📊 यहाँ click करें या Excel file drag & drop करें<br>
+    <small style="color:#aaa;font-weight:400;">.xlsx, .xls, .ods, .csv — सभी formats supported</small>`;
+  document.getElementById('sheetSelectArea').style.display = 'none';
+  document.getElementById('colMapStep').style.display = 'none';
+  document.getElementById('previewStep').style.display = 'none';
+  document.getElementById('importResult').style.display = 'none';
+  document.getElementById('importBtn').disabled = true;
+}
+
+function dzOver(e){ e.preventDefault(); document.getElementById('dropZone').classList.add('drag-over'); }
+function dzLeave(){ document.getElementById('dropZone').classList.remove('drag-over'); }
+function dzDrop(e){
+  e.preventDefault(); dzLeave();
+  const file = e.dataTransfer.files[0];
+  if(file) processFile(file);
+}
+
+function handleFileSelect(inp){
+  const file = inp.files[0];
+  if(file) processFile(file);
+}
+
+function processFile(file) {
+  if(typeof XLSX === 'undefined') {
+    alert('SheetJS library लोड नहीं हुई। Internet connection check करें।');
+    return;
+  }
+  const dz = document.getElementById('dropZone');
+  dz.innerHTML = `⏳ "${file.name}" पढ़ा जा रहा है...`;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      xlWorkbook = XLSX.read(e.target.result, {type:'array', cellText:false, cellDates:true});
+      const names = xlWorkbook.SheetNames;
+      // Show sheet selector
+      const sa = document.getElementById('sheetSelectArea');
+      sa.style.display = 'block';
+      const pills = document.getElementById('sheetPills');
+      pills.innerHTML = names.map((n,i)=>
+        `<div class="sheet-pill${i===0?' active':''}" onclick="selectSheet('${n.replace(/'/g,"\\'")}')">📑 ${n}</div>`
+      ).join('');
+      dz.innerHTML = `✅ <b>${file.name}</b> load हुई — ${names.length} sheet(s) मिली`;
+      selectSheet(names[0]);
+    } catch(err) {
+      dz.innerHTML = '❌ File पढ़ने में error: ' + err.message;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function selectSheet(name) {
+  xlSelectedSheet = name;
+  // Update pill styles
+  document.querySelectorAll('.sheet-pill').forEach(p => {
+    p.classList.toggle('active', p.textContent.trim() === '📑 '+name);
+  });
+  // Parse sheet data
+  const ws = xlWorkbook.Sheets[name];
+  const data = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:false});
+  if(!data || data.length < 1) {
+    alert('यह sheet खाली है।'); return;
+  }
+  // Find the header row: first row with at least 2 non-empty cells
+  let headerRowIdx = 0;
+  for(let r=0; r<Math.min(data.length,10); r++) {
+    const nonEmpty = data[r].filter(c=>String(c).trim()!=='').length;
+    if(nonEmpty >= 2) { headerRowIdx = r; break; }
+  }
+  xlHeaders = data[headerRowIdx].map((h,i) => (String(h).trim() || `Column ${i+1}`));
+  xlRows = data.slice(headerRowIdx+1).filter(r => r.some(c=>String(c).trim()!==''));
+  document.getElementById('rowHint').textContent = `कुल ${xlRows.length} rows मिलीं (header row ${headerRowIdx+1} है)`;
+  buildColMapper();
+  buildPreview();
+  document.getElementById('colMapStep').style.display = 'block';
+  document.getElementById('previewStep').style.display = 'block';
+  document.getElementById('importBtn').disabled = false;
+}
+
+function buildColMapper() {
+  const opts = ['<option value="">(कोई नहीं / Skip)</option>']
+    .concat(xlHeaders.map((h,i)=>`<option value="${i}">${h}</option>`)).join('');
+  const grid = document.getElementById('colMapGrid');
+  grid.innerHTML = MAP_FIELDS.map(f => {
+    // Try auto-match
+    let auto = '';
+    xlHeaders.forEach((h,i) => { if(!auto && autoMatch(h)===f.key) auto = String(i); });
+    return `<div class="fld">
+      <label title="${f.hint}">${f.label} <small style="color:#aaa;font-weight:400;">— ${f.hint}</small></label>
+      <select id="map_${f.key}" onchange="buildPreview()">${opts.replace(`value="${auto}"`,`value="${auto}" selected`)}</select>
+    </div>`;
+  }).join('');
+}
+
+function getMapping() {
+  const m = {};
+  MAP_FIELDS.forEach(f => {
+    const sel = document.getElementById('map_'+f.key);
+    m[f.key] = sel ? sel.value : '';
+  });
+  return m;
+}
+
+function buildPreview() {
+  const m = getMapping();
+  const previewRows = xlRows.slice(0,8);
+  const tbl = document.getElementById('previewTbl');
+  // Only show mapped columns + row number
+  const mapped = MAP_FIELDS.filter(f => m[f.key]!=='');
+  if(mapped.length === 0) { tbl.innerHTML='<tr><td style="padding:12px;color:#999;">पहले कोई column map करें।</td></tr>'; return; }
+  let html = '<thead><tr><th>#</th>' + mapped.map(f=>`<th>${f.label}</th>`).join('') + '</tr></thead><tbody>';
+  previewRows.forEach((row,ri) => {
+    html += `<tr><td>${ri+1}</td>`;
+    mapped.forEach(f => {
+      const ci = Number(m[f.key]);
+      html += `<td>${row[ci]!==undefined?row[ci]:''}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function doImport() {
+  const m = getMapping();
+  if(!m.gram) {
+    showImportResult('❌ कम से कम "ग्राम का नाम" column map करना जरूरी है।', true);
+    return;
+  }
+  const newVillages = [];
+  let skipped = 0;
+  xlRows.forEach(row => {
+    const gramName = String(row[Number(m.gram)]||'').trim();
+    if(!gramName) { skipped++; return; }
+    const vill = {
+      gram: gramName,
+      patel: m.patel ? String(row[Number(m.patel)]||'रिक्त').trim() : 'रिक्त',
+      E:  m.E  ? String(row[Number(m.E)] ||'').trim() : '',
+      F:  m.F  ? String(row[Number(m.F)] ||'').trim() : '',
+      E2: m.E2 ? String(row[Number(m.E2)]||'').trim() : '',
+      F2: m.F2 ? String(row[Number(m.F2)]||'').trim() : '',
+      shE:m.shE? String(row[Number(m.shE)]||'').trim(): '',
+      shF:m.shF? String(row[Number(m.shF)]||'').trim(): '',
+      pvE:'', pvF:''
+    };
+    newVillages.push(vill);
+  });
+  if(newVillages.length === 0) {
+    showImportResult('❌ कोई valid row नहीं मिली। ग्राम नाम column सही है?', true);
+    return;
+  }
+  // Ask confirm if overwrite
+  const msg = `${newVillages.length} ग्राम import होंगे` +
+    (skipped>0?` (${skipped} rows skip हुईं)`:'') +
+    `।\n\nमौजूदा ${C.villages.length} ग्राम का डेटा replace होगा।\nजारी रखें?`;
+  if(!confirm(msg)) return;
+  C.villages = newVillages;
+  save();
+  fullRender();
+  showImportResult(`✅ ${newVillages.length} ग्राम successfully import हुए!` +
+    (skipped>0?` (${skipped} rows में ग्राम नाम खाली था, skip किया)`:''), false);
+  setTimeout(() => closeImportModal(), 1800);
+}
+
+function showImportResult(msg, isErr) {
+  const el = document.getElementById('importResult');
+  el.style.display = 'block';
+  el.className = 'import-result' + (isErr?' err':'');
+  el.innerHTML = msg;
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
+let currentImportVillageIndex = -1;
+
+function openSingleImport(i) {
+  currentImportVillageIndex = i;
+  document.getElementById('singleXlInput').value = '';
+  document.getElementById('singleXlInput').click();
+}
+
+function handleSingleFileSelect(inp) {
+  const file = inp.files[0];
+  if(!file) return;
+  if(typeof XLSX === 'undefined') {
+    alert('SheetJS library लोड नहीं हुई। Internet connection check करें।');
+    return;
+  }
+  
+  const dz = document.getElementById('setupBtn');
+  const originalText = dz.textContent;
+  dz.textContent = `⏳ "${file.name}" पढ़ा जा रहा है...`;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(e.target.result, {type:'array', cellText:false, cellDates:true});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const data = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:false});
+      
+      if(!data || data.length < 1) { 
+        alert('यह sheet खाली है।'); 
+        dz.textContent = originalText;
+        return; 
+      }
+      
+      let headerRowIdx = 0;
+      for(let r=0; r<Math.min(data.length,10); r++) {
+        const nonEmpty = data[r].filter(c=>String(c).trim()!=='').length;
+        if(nonEmpty >= 2) { headerRowIdx = r; break; }
+      }
+      
+      const headers = data[headerRowIdx].map(h => String(h).toLowerCase().trim());
+      
+      let areaColIdx = -1;
+      let khasraColIdx = -1;
+      let casteColIdx = -1;
+      
+      headers.forEach((h, idx) => {
+        // Area column matching
+        if(areaColIdx === -1 && /(धारित क्षेत्रफल|क्षेत्रफल|area|रकबा)/.test(h)) {
+          areaColIdx = idx;
+        }
+        // Khasra count column matching
+        if(khasraColIdx === -1 && /(कुल खसरा|खसरा न|khasra)/.test(h)) {
+          khasraColIdx = idx;
+        }
+        // Caste/Category column matching
+        if(casteColIdx === -1 && /(वर्ग|caste|category|जाति)/.test(h)) {
+          casteColIdx = idx;
+        }
+      });
+      
+      if(areaColIdx === -1 || khasraColIdx === -1) {
+        alert('❌ "धारित क्षेत्रफल(हे.मे)" या "कुल खसरा न." कॉलम नहीं मिला। कृपया Excel फाइल चेक करें।');
+        dz.textContent = originalText;
+        return;
+      }
+      
+      const rows = data.slice(headerRowIdx+1).filter(r => r.some(c=>String(c).trim()!==''));
+      
+      // Calculate totals based on threshold 2.023 for Bhu-Rajaswa
+      let area1 = 0, khasra1 = 0; // >= 2.023
+      let area2 = 0, khasra2 = 0; // < 2.023
+      
+      // Calculate totals for Shala Upkar based on Caste and Area threshold
+      let shalaArea = 0, shalaKhasras = 0;
+      
+      rows.forEach(r => {
+        const aStr = String(r[areaColIdx] || '').replace(/[^0-9.]/g, '');
+        const kStr = String(r[khasraColIdx] || '').replace(/[^0-9.]/g, '');
+        
+        const aVal = parseFloat(aStr);
+        const kCount = parseInt(kStr);
+        
+        if(!isNaN(aVal) && !isNaN(kCount)) {
+          // --- Bhu-Rajaswa Logic ---
+          if (aVal >= 2.023) {
+            area1 += aVal;
+            khasra1 += kCount;
+          } else {
+            area2 += aVal;
+            khasra2 += kCount;
+          }
+          
+          // --- Shala Upkar Logic ---
+          if (casteColIdx !== -1) {
+            const casteStr = String(r[casteColIdx] || '').toLowerCase().trim();
+            const isOBC = /(obc|ओबीसी|अन्य पिछड़ा वर्ग|अन्य पिछड़ा वर्ग)/.test(casteStr);
+            const isSCST = /(sc|st|एससी|एसटी|अनुसूचित जाति|अनुसूचित जनजाति)/.test(casteStr);
+            const isGen = /(gen|general|सामान्य)/.test(casteStr);
+            
+            if (isSCST) {
+              if (aVal >= (C.shalaLimitSCST || 10.118)) {
+                shalaArea += aVal;
+                shalaKhasras += kCount;
+              }
+            } else if (isOBC || isGen || casteStr === '') {
+              // Assuming General or empty is treated like OBC
+              if (aVal >= (C.shalaLimitOBC || 6.071)) {
+                shalaArea += aVal;
+                shalaKhasras += kCount;
+              }
+            }
+          }
+        }
+      });
+      
+      const gramName = C.villages[currentImportVillageIndex].gram || 'ग्राम';
+      let msg = `✅ ${gramName} का डेटा मिल गया:\n\n` +
+                `【भू-राजस्व】\n` +
+                `>= 2.023 हे. (पंक्ति-1): ${area1.toFixed(3)} हे. | खाते: ${khasra1}\n` +
+                `< 2.023 हे. (पंक्ति-2): ${area2.toFixed(3)} हे. | खाते: ${khasra2}\n\n`;
+                
+      if (casteColIdx !== -1) {
+        msg += `【शाला उपकर】\n` +
+               `(OBC/Gen >= ${C.shalaLimitOBC}, SC/ST >= ${C.shalaLimitSCST})\n` +
+               `कुल क्षेत्रफल: ${shalaArea.toFixed(3)} हे. | खाते: ${shalaKhasras}\n\n`;
+      } else {
+        msg += `⚠️ Excel में "वर्ग" (Caste) का कॉलम नहीं मिला, इसलिए शाला उपकर कैलकुलेट नहीं हुआ।\n\n`;
+      }
+      
+      msg += `क्या आप इसे अपडेट करना चाहते हैं?`;
+                  
+      if(confirm(msg)) {
+        C.villages[currentImportVillageIndex].E = khasra1 || '';
+        C.villages[currentImportVillageIndex].F = area1 > 0 ? area1.toFixed(3) : '';
+        C.villages[currentImportVillageIndex].E2 = khasra2 || '';
+        C.villages[currentImportVillageIndex].F2 = area2 > 0 ? area2.toFixed(3) : '';
+        
+        if (casteColIdx !== -1) {
+          C.villages[currentImportVillageIndex].shE = shalaKhasras || '';
+          C.villages[currentImportVillageIndex].shF = shalaArea > 0 ? shalaArea.toFixed(3) : '';
+        }
+        
+        save();
+        fullRender();
+      }
+      
+    } catch(err) {
+      alert('❌ File पढ़ने में error: ' + err.message);
+    }
+    dz.textContent = originalText;
+    inp.value = ''; // reset
+  };
+  reader.readAsArrayBuffer(file);
+}
+// ─────────────────────────────────────────────────────────────────────────────
+// Sample Downloads
+function downloadSampleKhasra() {
+  if(typeof XLSX === 'undefined') { alert('SheetJS loaded नहीं है।'); return; }
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([
+    ["खाता क्र.", "बसरा न.", "खातेदार का नाम/पिता का नाम", "वर्ग", "जाति", "कुल खसरा न.", "धारित क्षेत्रफल(हे.मे)"],
+    [1, "12", "राम कुमार / दशरथ", "OBC", "कुर्मी", 2, 0.450],
+    [2, "14", "श्याम सिंह / राम", "सामान्य", "राजपूत", 1, 3.200],
+    [3, "15", "मोहन / सोहन", "ST", "गोंड", 5, 12.000],
+    [4, "18", "सीता / राम", "SC", "सतनामी", 1, 1.500]
+  ]);
+  ws['!cols'] = [{wch:10}, {wch:10}, {wch:30}, {wch:10}, {wch:15}, {wch:15}, {wch:25}];
+  XLSX.utils.book_append_sheet(wb, ws, "Khasra_Data");
+  XLSX.writeFile(wb, "Sample_Khasra_Format.xlsx");
+}
+
+function downloadSampleVillageList() {
+  if(typeof XLSX === 'undefined') { alert('SheetJS loaded नहीं है।'); return; }
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([
+    ["ग्राम का नाम", "ग्राम पटेल", "भू-राजस्व पंक्ति-1 खातों की संख्या", "भू-राजस्व पंक्ति-1 क्षेत्रफल हे.", "भू-राजस्व पंक्ति-2 खातों की संख्या", "भू-राजस्व पंक्ति-2 क्षेत्रफल हे.", "शाला: खाते", "शाला: क्षेत्रफल"],
+    ["छेरकापुर", "रिक्त", 892, 424.189, 3342, 691.216, 87, 59.309],
+    ["छड़िया", "रिक्त", 239, 111.115, 1074, 200.629, 17, 24.813]
+  ]);
+  ws['!cols'] = [{wch:15}, {wch:15}, {wch:30}, {wch:30}, {wch:30}, {wch:30}, {wch:15}, {wch:15}];
+  XLSX.utils.book_append_sheet(wb, ws, "Village_Data");
+  XLSX.writeFile(wb, "Sample_Village_Format.xlsx");
+}
+
+fullRender();
+</script>
+</body>
+</html>
